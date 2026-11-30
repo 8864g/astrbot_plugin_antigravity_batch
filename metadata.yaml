@@ -1,0 +1,6 @@
+name: astrbot_plugin_antigravity_batch
+display_name: 反重力批量问答
+desc: 按QQ群整理问题和历史对话，由 Google Antigravity 后台制作并回传报告。
+version: v0.1.0
+author: Local
+repo: https://github.com/8864g/astrbot_plugin_antigravity_batch

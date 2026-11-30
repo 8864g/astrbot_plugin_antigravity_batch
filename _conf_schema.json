@@ -1,0 +1,87 @@
+{
+  "enabled": {
+    "type": "bool",
+    "description": "启用批量问答",
+    "default": false
+  },
+  "bridge_port": {
+    "type": "int",
+    "description": "后台连接端口",
+    "hint": "仅监听 127.0.0.1，跨设备使用自己的内网通道。",
+    "default": 8768
+  },
+  "worker_key": {
+    "type": "string",
+    "description": "反重力工作器密钥",
+    "secret": true,
+    "default": ""
+  },
+  "admin_key": {
+    "type": "string",
+    "description": "批次管理页密钥",
+    "secret": true,
+    "default": ""
+  },
+  "timeout_seconds": {
+    "type": "int",
+    "description": "最长制作时间（秒）",
+    "default": 600
+  },
+  "keep_days": {
+    "type": "int",
+    "description": "已发送报告保留天数",
+    "hint": "0 表示一直保留。未发送任务保留，便于查找和恢复。",
+    "default": 30
+  },
+  "question_prefix": {
+    "type": "string",
+    "description": "提问前缀",
+    "hint": "群成员发送「提问：你的问题」即可入队。这里可修改前缀。",
+    "default": "提问："
+  },
+  "groups": {
+    "type": "template_list",
+    "description": "QQ群批量问答设置",
+    "default": [],
+    "templates": {
+      "qq_group": {
+        "name": "QQ群",
+        "display_item": "group_id",
+        "items": {
+          "group_id": {
+            "type": "string",
+            "description": "QQ群号",
+            "default": ""
+          },
+          "platform_id": {
+            "type": "string",
+            "description": "AstrBot 平台实例 ID",
+            "hint": "可用群内 /sid 查看。例 n5105",
+            "default": "n5105"
+          },
+          "period_minutes": {
+            "type": "int",
+            "description": "收集周期（分钟）",
+            "default": 30
+          },
+          "max_items": {
+            "type": "int",
+            "description": "每批问题上限",
+            "default": 20
+          },
+          "max_chars": {
+            "type": "int",
+            "description": "每批文字上限",
+            "default": 16000
+          },
+          "report_prompt": {
+            "type": "text",
+            "description": "报告制作提示词",
+            "hint": "发给反重力的制作要求。可以指定调研范围、写作风格、章节和 Word 排版。每个群单独填写，插件会另行附上本批次的问题和文件交付要求。",
+            "default": "保留原题并回答本批次的全部问题；如果输入是群聊记录，按主题梳理对话，列出结论和待确认事项。\n设计并制作一份简体中文 Word 报告，标题和小标题清晰。\n首页写明标题、日期、批次编号和条目数。"
+          }
+        }
+      }
+    }
+  }
+}

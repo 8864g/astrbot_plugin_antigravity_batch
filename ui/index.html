@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>反重力批量问答</title>
+  <link rel="stylesheet" href="app.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <main>
+    <header class="masthead">
+      <div>
+        <p class="product">AstrBot 插件</p>
+        <h1>反重力批量问答</h1>
+      </div>
+      <div class="connection">
+        <span id="mode" class="pill">待连接</span>
+        <button id="disconnect" class="secondary tiny" type="button" hidden>退出</button>
+      </div>
+    </header>
+    <form id="connect" class="card connect">
+      <label>管理页密钥 <input id="key" name="key" type="password" required autocomplete="off"></label>
+      <button type="submit">连接</button>
+    </form>
+    <p id="notice" role="status" aria-live="polite"></p>
+    <section id="dashboard" hidden>
+      <div class="grid">
+        <section class="card">
+          <div class="section-top">
+            <h2>QQ群</h2>
+            <button id="pause" class="secondary" type="button">暂停调度</button>
+          </div>
+          <ul id="groups" class="groups"></ul>
+        </section>
+        <section class="card">
+          <h2>整理群聊记录</h2>
+          <form id="history">
+            <label>目标群 <select id="target" required></select></label>
+            <div class="dates">
+              <label>开始 <input id="start" type="datetime-local" required></label>
+              <label>结束 <input id="end" type="datetime-local" required></label>
+            </div>
+            <p class="hint">北京时间，包含开始时间，截止到结束时间之前。</p>
+            <button id="enqueue" type="submit">提交制作</button>
+          </form>
+        </section>
+      </div>
+      <section class="card jobs">
+        <div class="section-top">
+          <h2>最近批次</h2>
+          <button id="refresh" type="button" class="secondary">刷新</button>
+        </div>
+        <div class="scroll">
+          <table>
+            <thead><tr><th>批次</th><th>群号</th><th>任务</th><th>条数</th><th>状态</th><th>更新</th><th>报告</th></tr></thead>
+            <tbody id="jobs"></tbody>
+          </table>
+        </div>
+        <p id="empty" class="hint" hidden>还没有报告批次。</p>
+      </section>
+    </section>
+  </main>
+</body>
+</html>
